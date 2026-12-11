@@ -1,0 +1,50 @@
+:root {
+    --paper: #eee2c2;
+    --paper-deep: #d8c69c;
+    --ink: #241d12;
+    --rule: #8d7850;
+    --gold: #d9a441;
+    --teal: #4fb3bf;
+    --violet: #b388eb;
+}
+body { color: #eee2c2; background-color: #14110c; }
+.treeNode, .upg, .buyable, .reset, .tabButton, .opt {
+    border-color: var(--rule) !important;
+    box-shadow: 0 2px 0 rgba(0,0,0,.45);
+}
+.reset { color: var(--ink) !important; }
+.upg, .buyable { background-color: var(--paper) !important; color: var(--ink) !important; }
+.upg.bought, .buyable.can { filter: brightness(1.08); }
+.tabButton { background-color: var(--paper-deep) !important; color: var(--ink) !important; }
+.riemann-main { text-align: center; font-family: Georgia, serif; }
+.riemann-main h2 { display: inline-block; margin: 0 .35em; }
+.riemann-context, .riemann-formula, .riemann-notes {
+    padding: 12px 14px; margin: 10px 0; border: 1px solid var(--rule);
+    background: rgba(238,226,194,.94); color: var(--ink); border-radius: 6px;
+}
+.riemann-formula code { display: block; margin-top: 8px; white-space: pre-wrap; }
+.riemann-warning { color: #8b2d1f; font-weight: bold; margin-top: 6px; }
+
+/* Branch accents outline controls without filtering or recoloring currency text. */
+.pos, .neg, .ab, .re, .rs { --branch-accent: var(--gold); }
+.dom, .hol, .cm, .nd, .rm { --branch-accent: var(--teal); }
+.atlas { --branch-accent: var(--violet); }
+:is(.treeNode, .reset, .upg):is(.pos,.neg,.ab,.re,.rs,.dom,.hol,.cm,.nd,.rm,.atlas) {
+    outline: 2px solid var(--branch-accent);
+    outline-offset: -4px;
+}
+
+/* Keep Core / Milestones / Tools / Formula / Notes together in split view. */
+.tabButton {
+    min-width: 0;
+    margin: 4px;
+    padding: 5px 10px;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+/* Full-digit numbers and formula tokens can outrun a 120px card: wrap inside the card
+   instead of spilling over its neighbours. */
+.upg, .buyable, .reset, .milestone, .tooltip, .riemann-main, .riemann-context, .popup {
+    overflow-wrap: break-word;
+}
