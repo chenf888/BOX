@@ -3,7 +3,7 @@
 // gain = (powersets/1000)^0.25 × zones.
 
 function psetUpCost() {
-	return new Decimal(TUNING.costs.pset[this.id]).div(tmp.pset.costMult)
+	return new Decimal(TUNING.costs.pset[this.id]).times(tmp.pset.costMult)
 }
 
 addLayer("pset", {
@@ -155,27 +155,27 @@ addLayer("pset", {
 	milestones: {
 		0: {
 			name() { return L("自然数的幂集 𝒫(ℕ)", "Powerset of the naturals 𝒫(ℕ)") },
-			requirementDescription() { return L("累计再生 100 个类", "Bank 100 classes in total") },
+			requirementDescription() { return L("单次再生至少 100 个类", "Bank 100 classes in one reset") },
 			effectDescription() { return L("类收益 ×2。", "Class gain ×2.") },
 			done() { return player.pset.best.gte(TUNING.msThresholds.pset[0]) },
 		},
 		1: {
 			name() { return L("幂集代数", "Powerset algebra") },
-			requirementDescription() { return L("累计再生 10,000 个类", "Bank 10,000 classes in total") },
+			requirementDescription() { return L("单次再生至少 10,000 个类", "Bank 10,000 classes in one reset") },
 			effectDescription() { return L("幂集收益 ×2。", "Powerset gain ×2.") },
 			unlocked() { return hasMilestone("pset", 0) },
 			done() { return player.pset.best.gte(TUNING.msThresholds.pset[1]) },
 		},
 		2: {
 			name() { return L("布尔代数", "Boolean algebra") },
-			requirementDescription() { return L("累计再生 100,000 个类", "Bank 100,000 classes in total") },
+			requirementDescription() { return L("单次再生至少 100,000 个类", "Bank 100,000 classes in one reset") },
 			effectDescription() { return L("类收益 ×3。", "Class gain ×3.") },
 			unlocked() { return hasMilestone("pset", 1) },
 			done() { return player.pset.best.gte(TUNING.msThresholds.pset[2]) },
 		},
 		3: {
 			name() { return L("子集格", "Lattice of subsets") },
-			requirementDescription() { return L("累计再生 1,000,000 个类", "Bank 1,000,000 classes in total") },
+			requirementDescription() { return L("单次再生至少 1,000,000 个类", "Bank 1,000,000 classes in one reset") },
 			effectDescription() { return L("元素产量 ×2。", "Element production ×2.") },
 			unlocked() { return hasMilestone("pset", 2) },
 			done() { return player.pset.best.gte(TUNING.msThresholds.pset[3]) },

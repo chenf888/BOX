@@ -12,7 +12,7 @@ const elUpgradePay = {
 	currencyDisplayName() { return L("元素", "Elements") },
 }
 function elUpCost() {
-	return new Decimal(TUNING.costs.el[this.id]).div(tmp.el.costMult)
+	return new Decimal(TUNING.costs.el[this.id]).times(tmp.el.costMult)
 }
 
 addLayer("el", {
@@ -174,27 +174,27 @@ addLayer("el", {
 	milestones: {
 		0: {
 			name() { return L("第一个集合 {∅}", "First set {∅}") },
-			requirementDescription() { return L("累计再生 100 个集合", "Bank 100 sets in total") },
+			requirementDescription() { return L("单次再生至少 100 个集合", "Bank 100 sets in one reset") },
 			effectDescription() { return L("元素产量 ×2。", "Element production ×2.") },
 			done() { return player.el.best.gte(TUNING.msThresholds.el[0]) },
 		},
 		1: {
 			name() { return L("对集 {x,y}", "Pair set {x,y}") },
-			requirementDescription() { return L("累计再生 10,000 个集合", "Bank 10,000 sets in total") },
+			requirementDescription() { return L("单次再生至少 10,000 个集合", "Bank 10,000 sets in one reset") },
 			effectDescription() { return L("元素产量 ×3。", "Element production ×3.") },
 			unlocked() { return hasMilestone("el", 0) },
 			done() { return player.el.best.gte(TUNING.msThresholds.el[1]) },
 		},
 		2: {
 			name() { return L("序对 (x,y)", "Order pair (x,y)") },
-			requirementDescription() { return L("累计再生 100,000 个集合", "Bank 100,000 sets in total") },
+			requirementDescription() { return L("单次再生至少 100,000 个集合", "Bank 100,000 sets in one reset") },
 			effectDescription() { return L("集合收益 ×2。", "Set gain ×2.") },
 			unlocked() { return hasMilestone("el", 1) },
 			done() { return player.el.best.gte(TUNING.msThresholds.el[2]) },
 		},
 		3: {
 			name() { return L("冯·诺依曼自然数", "Von Neumann naturals") },
-			requirementDescription() { return L("累计再生 1,000,000 个集合", "Bank 1,000,000 sets in total") },
+			requirementDescription() { return L("单次再生至少 1,000,000 个集合", "Bank 1,000,000 sets in one reset") },
 			effectDescription() { return L("集合收益 ×3。", "Set gain ×3.") },
 			unlocked() { return hasMilestone("el", 2) },
 			done() { return player.el.best.gte(TUNING.msThresholds.el[3]) },
@@ -210,7 +210,7 @@ addLayer("el", {
 				return L("软帽：集合收益在 " + format(TUNING.elSoftcapStart) + " 处开始衰减。",
 				         "Softcap: set gain starts to fade at " + format(TUNING.elSoftcapStart) + ".")
 			let n = format(TUNING.requires.set)
-			return L("下一层：集合层在 " + n + " 个元素时解锁。", "Next layer: the set layer unlocks at " + n + " elements.")
+			return L("下一层：集合层在 " + n + " 个集合时解锁。", "Next layer: the set layer unlocks at " + n + " sets.")
 		}],
 		["microtabs", "stuff"],
 	],

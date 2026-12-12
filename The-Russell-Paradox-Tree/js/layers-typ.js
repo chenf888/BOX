@@ -1,10 +1,10 @@
 // js/layers-typ.js — row 4: the Type layer (τ). Russell's 1908 cure:
 // "not every coherent expression forms a set; each type may only contain elements of lower types."
 // Base currency: Types (player.cls.points). Prestige: Types → Type Levels (player.typ.points),
-// gain = (types/100000)^0.25 × zones. Bank 100,000 Type Levels (TUNING.endgameTarget) to win.
+// gain = (types/2.5e6)^0.25 × zones. Bank 30,000 Type Levels (TUNING.endgameTarget) to win.
 
 function typUpCost() {
-	return new Decimal(TUNING.costs.typ[this.id]).div(tmp.typ.costMult)
+	return new Decimal(TUNING.costs.typ[this.id]).times(tmp.typ.costMult)
 }
 
 addLayer("typ", {
@@ -56,7 +56,7 @@ addLayer("typ", {
 	},
 
 	tooltipLocked() { let n = format(TUNING.requires.typ); return L("在 " + n + " 个型时解锁。当前：" + formatWhole(player.cls.points), "Unlocks at " + n + " types. You have " + formatWhole(player.cls.points)) },
-	tooltip() { return L("型：解决罗素悖论的一层。再生以获取型层数，攒到 100,000 即通关。", "Type: the layer that resolves Russell's paradox. Prestige for Type Levels — bank 100,000 to win.") },
+	tooltip() { return L("型：解决罗素悖论的一层。再生以获取型层数，攒到 30,000 即通关。", "Type: the layer that resolves Russell's paradox. Prestige for Type Levels — bank 30,000 to win.") },
 
 	hotkeys: [
 		{key: "t",
@@ -152,34 +152,34 @@ addLayer("typ", {
 	milestones: {
 		0: {
 			name() { return L("第一个类型 τ₀", "First type τ₀") },
-			requirementDescription() { return L("累计再生 100 个型层数", "Bank 100 Type Levels in total") },
+			requirementDescription() { return L("单次再生至少 100 个型层数", "Bank 100 Type Levels in one reset") },
 			effectDescription() { return L("型层数收益 ×2。", "Type Level gain ×2.") },
 			done() { return player.typ.best.gte(TUNING.msThresholds.typ[0]) },
 		},
 		1: {
 			name() { return L("类型层级 τₙ₊₁ ⊇ 𝒫(τₙ)", "Type hierarchy τₙ₊₁ ⊇ 𝒫(τₙ)") },
-			requirementDescription() { return L("累计再生 1,000 个型层数", "Bank 1,000 Type Levels in total") },
+			requirementDescription() { return L("单次再生至少 1,000 个型层数", "Bank 1,000 Type Levels in one reset") },
 			effectDescription() { return L("型收益 ×3。", "Type gain ×3.") },
 			unlocked() { return hasMilestone("typ", 0) },
 			done() { return player.typ.best.gte(TUNING.msThresholds.typ[1]) },
 		},
 		2: {
 			name() { return L("康托尔对角线", "Cantor's diagonal") },
-			requirementDescription() { return L("累计再生 10,000 个型层数", "Bank 10,000 Type Levels in total") },
+			requirementDescription() { return L("单次再生至少 3,000 个型层数", "Bank 3,000 Type Levels in one reset") },
 			effectDescription() { return L("全局：所有产量与所有再生收益 ×2。", "Global: all production and all prestige gains ×2.") },
 			unlocked() { return hasMilestone("typ", 1) },
 			done() { return player.typ.best.gte(TUNING.msThresholds.typ[2]) },
 		},
 		3: {
 			name() { return L("罗素：R = {x : x ∉ x}", "Russell: R = {x : x ∉ x}") },
-			requirementDescription() { return L("累计再生 50,000 个型层数", "Bank 50,000 Type Levels in total") },
+			requirementDescription() { return L("单次再生至少 10,000 个型层数", "Bank 10,000 Type Levels in one reset") },
 			effectDescription() { return L("全局：所有产量与所有再生收益 ×3。", "Global: all production and all prestige gains ×3.") },
 			unlocked() { return hasMilestone("typ", 2) },
 			done() { return player.typ.best.gte(TUNING.msThresholds.typ[3]) },
 		},
 		4: {
 			name() { return L("类型论层级：R ∉ R", "The type hierarchy: R ∉ R") },
-			requirementDescription() { return L("累计再生 90,000 个型层数", "Bank 90,000 Type Levels in total") },
+			requirementDescription() { return L("单次再生至少 20,000 个型层数", "Bank 20,000 Type Levels in one reset") },
 			effectDescription() { return L("全局：所有产量与所有再生收益 ×4。悖论已解。", "Global: all production and all prestige gains ×4. The paradox is resolved.") },
 			unlocked() { return hasMilestone("typ", 3) },
 			done() { return player.typ.best.gte(TUNING.msThresholds.typ[4]) },

@@ -306,12 +306,27 @@ global.respecBuyables = () => {};
 global.buyUpgrade = () => {};
 global.buyBuyable = () => {};
 const compStub = () => ({ cost: new Decimal(1), effect: new Decimal(1), amount: new Decimal(0), unlocked: true, canComplete: () => false });
-const layerStub = () => new Proxy({}, { get(t, k) {
+/* tmp fidelity (2026-12-12 full-audit finding): the old proxy returned Decimal(1) for EVERY
+ * tmp key, so cost functions reading `tmp.<layer>.costMult` (el/set/pset/cls/typ *UpCost)
+ * always divided by 1 — the sim charged full price while the real engine's tmp cache holds
+ * zoneProduct(costList()) (as low as 0.125). Serve the layer's own computed values from
+ * LAYERS so cost()/gainMult()/softcap() see the same numbers as the browser. */
+let tmpLayerCache = {};
+function resetTmpCache() { tmpLayerCache = {}; }
+const layerStub = (l) => new Proxy(tmpLayerCache[l] || (tmpLayerCache[l] = {}), { get(t, k) {
     if (typeof k === "symbol") return Reflect.get(t, k);
     if (k === "buyables" || k === "upgrades" || k === "challenges") return new Proxy({}, { get: () => compStub() });
+    if (k in t) return t[k];
+    const L = LAYERS[l];
+    if (L && typeof L[k] === "function") {
+        try { return (t[k] = L[k].call(L)); } catch (_) { return new Decimal(1); }
+    }
     return new Decimal(1);
 }});
-global.tmp = new Proxy({}, { get: () => layerStub() });
+global.tmp = new Proxy({}, { get(t, k) {
+    if (typeof k === "symbol") return Reflect.get(t, k);
+    return layerStub(k);
+}});
 
 // ---- load the mod, in index.html order -------------------------------------
 const ENGINE = /^js\/(technical|utils)\/|^js\/(game|components|utils)\.js$|^js\/Demo\//;
@@ -547,6 +562,7 @@ function tryBuyUpgrades(l) {
         } else player[l].points = player[l].points.sub(cost);
         player[l].upgrades.push(Number(id));
         player[l].upgrades.sort((a, b) => a - b);
+        delete tmpLayerCache[l];                                            // engine recomputes tmp after each buy
         try { if (u.onPurchase) u.onPurchase(cost); } catch (_) {}
         bought++;
     }
@@ -723,6 +739,9 @@ const lastPress = {};   // per layer: the last simulated second the policy press
 const updateThrew = {}; // per layer: update() threw at least once (reported once, never swallowed)
 let t = 0, peakIncome = new Decimal(0), peakAt = 0;
 const tick = () => {
+    // tmp is a per-frame cache in the engine (updateTempData) — recompute each tick, or
+    // a costMult bought THIS tick would still be read as the previous tick's value.
+    resetTmpCache();
     // base currency
     let gen;
     try { gen = global.getPointGen(); } catch (_) { gen = new Decimal(0); }

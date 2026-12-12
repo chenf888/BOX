@@ -36,7 +36,7 @@ report, which buys 50/50 upgrades and earns 18/20 milestones at the endgame line
 | `js/tuning.js` | every pacing constant — the game and tools/simulate.js read one object; also the ×n zone math (`zoneProduct`/`zoneLines`/`globalZones`) |
 | `js/technical/systemComponents.js` | engine component templates + the Settings-panel language toggle row (sanctioned T2 channel) |
 | `tools/` | `smoke.js` (load-time, pass A fresh + pass B maximal save) · `simulate.js` (pacing measurement — the sole pacing authority) · `dom-audit.js` / `grid-audit.js` (rendering audits) · `save-at-typ.js` (one-step endgame save injection) · `serve.js` (no-store dev server) |
-| `design-brief.md` | the design contract this build implements (§11 sim retune ledger, §12 browser fixes) |
+| `design-brief.md` | the design contract this build implements (§11 sim retune ledger, §12 browser fixes, §13 full-bug-audit findings) |
 
 ## The Modding Tree (engine)
 

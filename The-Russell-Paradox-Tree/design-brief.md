@@ -289,3 +289,32 @@ Feel check (human, not sim): el purchases feel like a ~10 s opening loop, the er
 the sim-marked 13–40 min cadence, the paradox chain (typ m2/m3/m4 ×2/×3/×4 global) is the
 visible «everything gets 4× faster» payoff before the win screen. No feel-based number was
 hand-tuned after Stage 6 — all constants trace to §11.
+
+## 13. Post-delivery full bug audit (2026-12-12, user: 「非常多bug，全面检查」)
+
+Full code + runtime sweep. Verified clean: 50/50 upgrades and 20/20 milestones each have exactly
+one ×n consumer with a matching value and a matching zone description (scripted cross-check,
+0 mismatches); census's two "zero-reference" hits (set u25, pset m3) are cross-file consumers in
+`mod.js` — false positives; both languages, fresh + maximal save, all 15 grid rows render with
+0 findings; save round-trip, all five hotkeys, `costMult` cascade and `gameLoop` prestige verified
+live. `dom-audit`'s lone finding (scientific notation) was an artifact of the injected 1e12 test
+save, not a game defect.
+
+Confirmed defects found and fixed:
+
+| # | Defect | Evidence | Fix |
+|---|---|---|---|
+| A1 | threshold text lied for 5 milestones | `TUNING.msThresholds.cls` = 1e4/1e5/1e6 but cls m0/m1 texts said 100/10,000; `typ` = 3e3/1e4/2e4 but m2/m3/m4 texts said 10k/50k/90k | all five requirementDescription() rewritten to the exact `TUNING` values |
+| A2 | all 20 milestones said 「累计再生 … in total」 but every `done()` scores `player.<layer>.best` (single-reset peak) | 20 `done()` vs 20 requirementDescription() cross-check | all 20 rewritten to 「单次再生至少 … in one reset」 |
+| A3 | typ tooltip + file header still said 100,000 to win after R4 lowered `endgameTarget` to 3e4 | `js/layers-typ.js:4,59` | both updated to 30,000 / 2.5e6 |
+| A4 | set m3 (ℵ₁) has TWO consumers — set gain ×3 AND root element production ×3 — but described only one | `js/layers-set.js:35` + `js/mod.js:73` | description now names both zones (effect kept: brief P10 cross-layer policy) |
+| A5 (**P0**) | cost zones worked BACKWARDS: every "cost ×0.5" upgrade made upgrades **more expensive** (`base.div(0.5)` = 1.6× price, `costMult=0.125` → 8×) | 5 layer files `cost()` used `.div(tmp.<layer>.costMult)` while `costList()` v=0.5 and `zoneLines()` displayed ÷2; full-audit agent reproduced it | all 5 changed `.div(...)` → `.times(...)`; zoneLines ÷ display now agrees with the math |
+| A6 (P1) | set-layer unlock prompt said "250 **elements** / player.points" but the gate is 250 **Sets** / `player.el.points`; el-layer "next layer" hint repeated the same wrong unit | `js/layers-set.js:63`, `js/layers-el.js:213` | both rewritten to Sets/集合 and `player.el.points` |
+| A7 (tool) | sim's `tmp` proxy returned Decimal(1) for every key → `costMult` always read 1, so the sim charged full price regardless of cost zones | `tools/simulate.js:309-314` | proxy now serves each layer's real computed `costMult()` (cache reset every tick + after each buy) |
+| A8 (tool) | smoke's pass B never executed zone/effect branches — `L()` from excluded `js/utils.js` threw at the first call (25 S-MAXSTUB WARNs) | `tools/smoke.js` | added `global.L` stub (same as simulate.js) → 0 FAIL / **0 WARN**, all branches now really run |
+
+Re-run after ALL fixes: static 89 PASS / 11 accepted WARN / 0 FAIL; smoke **0 FAIL / 0 WARN**;
+sim dt triple **1.13 / 1.11 / 1.96 h** (50/50 upgrades now bought — A5 made upgrades cheaper
+than the original sim assumed; still inside the ≈2.5–4 h human target); browser re-check confirms
+all corrected strings live. TUNING constants unchanged — the fix restored the *intended* cost math
+rather than rebalancing.

@@ -70,6 +70,11 @@ global.format = (x) => (x && x.toString ? x.toString() : String(x));
 global.formatWhole = (x) => (x && x.floor ? x.floor().toString() : String(x));
 global.formatTime = (s) => String(s);
 global.formatSmall = global.format;
+/* L() lives in js/utils.js, which this harness excludes (ENGINE regex above) — without a stub
+ * every bilingual zoneList()/effectDescription() aborts on its FIRST L() call, so pass B's
+ * "maximal save" never actually executes the branch it is meant to check (full-audit finding).
+ * Mirror simulate.js: return the English branch so the number/Decimal side still runs. */
+global.L = (zh, en) => (en === undefined ? zh : en);
 const FALSE = () => false;
 ["hasUpgrade", "hasMilestone", "hasAchievement", "hasChallenge", "inChallenge",
  "maxedChallenge", "canReset", "hasTree", "isBuyableAffordable"].forEach((fn) => { global[fn] = FALSE; });

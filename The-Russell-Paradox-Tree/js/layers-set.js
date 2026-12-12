@@ -3,7 +3,7 @@
 // gain = (sets/100)^(1/3) × zones.
 
 function setUpCost() {
-	return new Decimal(TUNING.costs.set[this.id]).div(tmp.set.costMult)
+	return new Decimal(TUNING.costs.set[this.id]).times(tmp.set.costMult)
 }
 
 addLayer("set", {
@@ -60,7 +60,7 @@ addLayer("set", {
 			layerDataReset(this.layer, ["unlocked", "best", "total", "upgrades", "milestones"])
 	},
 
-	tooltipLocked() { let n = format(TUNING.requires.set); return L("在 " + n + " 个元素时解锁。当前：" + formatWhole(player.points), "Unlocks at " + n + " elements. You have " + formatWhole(player.points)) },
+	tooltipLocked() { let n = format(TUNING.requires.set); return L("在 " + n + " 个集合时解锁。当前：" + formatWhole(player.el.points), "Unlocks at " + n + " sets. You have " + formatWhole(player.el.points)) },
 
 	hotkeys: [
 		{key: "s",
@@ -155,28 +155,28 @@ addLayer("set", {
 	milestones: {
 		0: {
 			name() { return L("戴德金有限", "Dedekind-finite") },
-			requirementDescription() { return L("累计再生 100 个幂集", "Bank 100 powersets in total") },
+			requirementDescription() { return L("单次再生至少 100 个幂集", "Bank 100 powersets in one reset") },
 			effectDescription() { return L("幂集收益 ×2。", "Powerset gain ×2.") },
 			done() { return player.set.best.gte(TUNING.msThresholds.set[0]) },
 		},
 		1: {
 			name() { return L("康托尔跳跃", "Cantor's jump") },
-			requirementDescription() { return L("累计再生 10,000 个幂集", "Bank 10,000 powersets in total") },
+			requirementDescription() { return L("单次再生至少 10,000 个幂集", "Bank 10,000 powersets in one reset") },
 			effectDescription() { return L("元素产量 ×2。", "Element production ×2.") },
 			unlocked() { return hasMilestone("set", 0) },
 			done() { return player.set.best.gte(TUNING.msThresholds.set[1]) },
 		},
 		2: {
 			name() { return L("ℵ₀", "ℵ₀") },
-			requirementDescription() { return L("累计再生 100,000 个幂集", "Bank 100,000 powersets in total") },
+			requirementDescription() { return L("单次再生至少 100,000 个幂集", "Bank 100,000 powersets in one reset") },
 			effectDescription() { return L("幂集收益 ×3。", "Powerset gain ×3.") },
 			unlocked() { return hasMilestone("set", 1) },
 			done() { return player.set.best.gte(TUNING.msThresholds.set[2]) },
 		},
 		3: {
 			name() { return L("ℵ₁", "ℵ₁") },
-			requirementDescription() { return L("累计再生 1,000,000 个幂集", "Bank 1,000,000 powersets in total") },
-			effectDescription() { return L("幂集收益 ×3。", "Powerset gain ×3.") },
+			requirementDescription() { return L("单次再生至少 1,000,000 个幂集", "Bank 1,000,000 powersets in one reset") },
+			effectDescription() { return L("幂集收益 ×3，元素产量 ×3。", "Powerset gain ×3, element production ×3.") },
 			unlocked() { return hasMilestone("set", 2) },
 			done() { return player.set.best.gte(TUNING.msThresholds.set[3]) },
 		},

@@ -3,7 +3,7 @@
 // Prestige: Classes → Types (player.cls.points), gain = (classes/10000)^0.25 × zones.
 
 function clsUpCost() {
-	return new Decimal(TUNING.costs.cls[this.id]).div(tmp.cls.costMult)
+	return new Decimal(TUNING.costs.cls[this.id]).times(tmp.cls.costMult)
 }
 
 addLayer("cls", {
@@ -152,20 +152,20 @@ addLayer("cls", {
 	milestones: {
 		0: {
 			name() { return L("类抽象", "Class abstraction") },
-			requirementDescription() { return L("累计再生 100 个型", "Bank 100 types in total") },
+			requirementDescription() { return L("单次再生至少 10,000 个型", "Bank 10,000 types in one reset") },
 			effectDescription() { return L("型收益 ×2。", "Type gain ×2.") },
 			done() { return player.cls.best.gte(TUNING.msThresholds.cls[0]) },
 		},
 		1: {
 			name() { return L("冯·诺依曼层级 Vα", "von Neumann hierarchy Vα") },
-			requirementDescription() { return L("累计再生 10,000 个型", "Bank 10,000 types in total") },
+			requirementDescription() { return L("单次再生至少 100,000 个型", "Bank 100,000 types in one reset") },
 			effectDescription() { return L("类收益 ×2。", "Class gain ×2.") },
 			unlocked() { return hasMilestone("cls", 0) },
 			done() { return player.cls.best.gte(TUNING.msThresholds.cls[1]) },
 		},
 		2: {
 			name() { return L("集合论宇宙", "Set-theoretic universe") },
-			requirementDescription() { return L("累计再生 1,000,000 个型", "Bank 1,000,000 types in total") },
+			requirementDescription() { return L("单次再生至少 1,000,000 个型", "Bank 1,000,000 types in one reset") },
 			effectDescription() { return L("型收益 ×3。", "Type gain ×3.") },
 			unlocked() { return hasMilestone("cls", 1) },
 			done() { return player.cls.best.gte(TUNING.msThresholds.cls[2]) },
